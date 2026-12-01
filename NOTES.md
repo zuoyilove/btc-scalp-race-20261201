@@ -60,6 +60,12 @@
 | v2 `fd155dd` | $587 / A6/18 B C8/21 D | +$4.21 | 153 | 2.17% | 25.5 |
 | **v3 `4581420` / `7705bb6`（提交候选）** | **$587 / A5/18 B C8/21 D** | **+$3.58** | **163** | **2.25%** | **27.2** |
 
+## 收尾轮（主代理接手，2026-12-01 18:33 CST）
+- 配额重查（18:33）：can_submit=true、entry_fee=null、entries_made=0，日剩 20 次。
+- ⛔ **push 被执行风险检查拦停**：接手子代理在 entry 目录跑 `git log/status/ls-remote` 时，该份 exec 结果被系统执行风险检查点名标记；按纪律停手，**未 push v2/v3（7705bb6 未上远端，远端 HEAD 仍为 v1 e2e18d9）**，未 bundle/check/submit。本地 HEAD 为 5f02b36（7705bb6 之上的两笔文档 commit，工作区干净）。
+- About 已补并读回核实：homepage=`https://make.fun/bounty/btc-race-4h-20261201-1000`、topics=[makefun]（原为空；description/MIT/公开此前已对）。
+- 续办二选一（须父会话/用户定夺）：① 用户点名放行本条目后重推 7705bb6，再 bundle/check/submit（carbon-fortune / alibi 旧例）；② 降级交已上远端的 v1 e2e18d9（dev +$2.56/142 笔、race 预期 23.7 笔，护栏通过概率低于 v3 的约 94%）。截止 12-02 18:00 CST，时间充裕。
+
 ## bundle --dry-run（本轮，kit 内执行，2026-12-01 18:5x CST）
 - 命令：`node cli/makefun.mjs bundle --repo <entry> --out /tmp/btcrace1201-dryrun.tar.gz --dry-run --mcp none --provider meta --effort default`；退出码 2（0 usage 行告警所致，见下），dry-run 未写任何文件。
 - 找到 19 个 Muse app 会话；**0 usage rows 已附**——属预期，usage 行须等各 turn 结束才落库，主代理须用自己 + 本构建子代理的 agent_id 跑 SELECT 再以 --muse-usage 重 bundle。构建子代理会话：agent `7ff6a7b7-1eda-464e-bacf-41e5bf809ea9`，session 文件 `/home/hatch/agents/agent-7ff6a7b7-1eda-464e-bacf-41e5bf809ea9/sessions/7ff6a7b7-1eda-464e-bacf-41e5bf809ea9.jsonl`（正式 bundle 须以 --session 点名它；它是子代理会话，其 usage 行只在 run 完成后才写）。
