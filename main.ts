@@ -13,14 +13,17 @@
 // - A and B are unchanged from v2 (EMA 8/21 cross, 12-bar hold; 10-bar dip).
 // - Core shrinks $795 -> $587 to fund C+D; its drift is still the profit engine
 //   (BTC +1.04% over the dev window).
-// v2 (this commit): faster cross families — A 6/18 (was 8/21), C 8/21
-// (was 10/26). Simulator sweep (calibrated: sim +$3.11 vs grade-local
-// +$2.56 for v1): E7 +$2.78/162 trades vs v1 +$3.11/142. The dev PnL
-// given up (~$0.33) buys nothing — dev only gates — while +20 trades
-// lifts the race-window expectation 23.7 -> 27.0, the guardrail that
-// the previous edition missed by one trade (19). Rejected in the same
-// sweep: 5th slices (both cross 6/13 and dip 5-bar turn dev negative),
-// shorter dip lookbacks, lower dip thresholds, faster TP, shorter holds.
+// v3 (this commit): A 5/18 (was 6/18 in v2), C 8/21 unchanged.
+// Grade-local (process driver, L1 reproduced): dev +$3.58, 163 trades,
+// MDD 2.25% — vs v2 +$4.21/153/2.17%. The $0.63 of dev PnL given up buys
+// nothing (dev only gates, both pass with wide margin) while +10 trades
+// lifts the race-window expectation 25.5 -> 27.2, the guardrail the
+// previous edition missed by one trade (19). Simulator (recalibrated
+// after v2: sim +$4.97/153 vs grade +$4.21/153) predicted +$4.77/161.
+// Rejected across two sweeps: 5th slices (cross 6/13, dip 5-bar — both
+// turn dev negative), shorter dip lookbacks, lower dip thresholds
+// (F6: -$1.37 for +12 trades), faster TP, shorter holds, C 8/20
+// (dev-only gain, no race benefit).
 // Cash: 587 + 102.50 + 102.50 + 103 + 103 = $998, $2 spare.
 //
 // Determinism: all state is float64 EMA math and integer bigint accounting,
