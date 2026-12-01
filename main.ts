@@ -13,10 +13,14 @@
 // - A and B are unchanged from v2 (EMA 8/21 cross, 12-bar hold; 10-bar dip).
 // - Core shrinks $795 -> $587 to fund C+D; its drift is still the profit engine
 //   (BTC +1.04% over the dev window).
-// v3.1 port (this commit): same design as the 20261129-1500 v3.1 entry
-// (C 10/26, D hold 15), re-graded on this edition's dev window
-// (2026-11-30 10:00Z -> 2026-12-01 10:00Z, BTC +2.90% drift).
-// Grade-local numbers are filled in README.md after the first run.
+// v2 (this commit): faster cross families — A 6/18 (was 8/21), C 8/21
+// (was 10/26). Simulator sweep (calibrated: sim +$3.11 vs grade-local
+// +$2.56 for v1): E7 +$2.78/162 trades vs v1 +$3.11/142. The dev PnL
+// given up (~$0.33) buys nothing — dev only gates — while +20 trades
+// lifts the race-window expectation 23.7 -> 27.0, the guardrail that
+// the previous edition missed by one trade (19). Rejected in the same
+// sweep: 5th slices (both cross 6/13 and dip 5-bar turn dev negative),
+// shorter dip lookbacks, lower dip thresholds, faster TP, shorter holds.
 // Cash: 587 + 102.50 + 102.50 + 103 + 103 = $998, $2 spare.
 //
 // Determinism: all state is float64 EMA math and integer bigint accounting,
@@ -31,9 +35,9 @@ const SLICE_AB_USDC = 102_500_000n;
 const SLICE_CD_USDC = 103_000_000n;
 const MAX_SLIPPAGE_BPS = 100;
 
-// Slice A: EMA cross 8/21, 12-bar max hold.
-const A_FAST = 8;
-const A_SLOW = 21;
+// Slice A: EMA cross 6/18, 12-bar max hold.
+const A_FAST = 6;
+const A_SLOW = 18;
 const A_MAX_HOLD = 12;
 // Slice B: dip-buy, 10-bar lookback.
 const B_LOOKBACK = 10;
@@ -41,9 +45,9 @@ const B_DOWN = 0.002;
 const B_UP = 0.003;
 const B_STOP = 0.002;
 const B_HOLD = 20;
-// Slice C: EMA cross 10/24, 8-bar max hold.
-const C_FAST = 10;
-const C_SLOW = 26;
+// Slice C: EMA cross 8/21, 8-bar max hold.
+const C_FAST = 8;
+const C_SLOW = 21;
 const C_MAX_HOLD = 8;
 // Slice D: dip-buy, 20-bar lookback.
 const D_LOOKBACK = 20;
