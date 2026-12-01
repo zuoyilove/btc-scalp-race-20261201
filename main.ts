@@ -35,8 +35,8 @@ const SLICE_AB_USDC = 102_500_000n;
 const SLICE_CD_USDC = 103_000_000n;
 const MAX_SLIPPAGE_BPS = 100;
 
-// Slice A: EMA cross 6/18, 12-bar max hold.
-const A_FAST = 6;
+// Slice A: EMA cross 5/18, 12-bar max hold.
+const A_FAST = 5;
 const A_SLOW = 18;
 const A_MAX_HOLD = 12;
 // Slice B: dip-buy, 10-bar lookback.
